@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HOUSE BLACK CRY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- fundo decorativo -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div id="loading-screen">
+    <div class="loading-box">
+      <h1 class="logo-glow">HOUSE <span>BLACK</span> CRY</h1>
+      <p id="loading-text">conectando à House Black Cry...</p>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- ===================== CRIAR PERSONAGEM (primeira visita) ===================== -->
+  <div id="nickname-screen" class="hidden">
+    <div class="login-box glass">
+      <h1 class="logo-glow">HOUSE <span>BLACK</span> CRY</h1>
+      <p class="subtitle">Escolha um apelido e um avatar para entrar na House. Você pode mudar tudo depois, no seu Perfil.</p>
+      <form id="form-nickname">
+        <input type="text" id="nick-input" placeholder="Seu apelido" maxlength="24" required autofocus />
+        <textarea id="nick-bio" placeholder="Bio curta (opcional)" rows="2" maxlength="140"></textarea>
+
+        <label class="avatar-picker-label">Escolha seu avatar</label>
+        <div id="nick-avatar-grid" class="avatar-grid"></div>
+
+        <button type="submit" class="btn-primary">
+          <span class="btn-label">Entrar na House</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </form>
+      <p id="nickname-feedback" class="feedback"></p>
+    </div>
+  </div>
+
+  <!-- ===================== ERROR FALLBACK ===================== -->
+  <div id="error-screen" class="hidden">
+    <div class="error-box">
+      <h2>⚠️ Não foi possível conectar</h2>
+      <p id="error-text">Erro desconhecido.</p>
+      <button id="retry-btn">Tentar novamente</button>
+    </div>
+  </div>
+
+  <!-- ===================== APP PRINCIPAL ===================== -->
+  <div id="app" class="hidden">
+
+    <header class="app-header">
+      <h1 class="logo-glow small">HOUSE <span>BLACK</span> CRY</h1>
+      <div class="header-right">
+        <span id="online-indicator" class="online-dot" title="Conectado"></span>
+        <span class="online-label">online</span>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="perfil">☾ Perfil</button>
+      <button class="tab-btn" data-tab="chat">✉ Chat Global</button>
+      <button class="tab-btn" data-tab="ranking">🏆 Ranking</button>
+    </nav>
+
+    <main>
+
+      <!-- ---------- PERFIL ---------- -->
+      <section id="tab-perfil" class="tab-content active glass">
+        <h2>Meu Perfil</h2>
+
+        <div class="perfil-card">
+          <div class="avatar-wrap">
+            <img id="p-avatar" src="" alt="avatar" />
+            <span id="p-rank-badge" class="rank-badge">E</span>
+          </div>
+          <div class="perfil-info">
+            <p class="perfil-nome" id="p-nome">—</p>
+            <p class="perfil-bio" id="p-bio-display">—</p>
+          </div>
+        </div>
+
+        <div class="xp-block">
+          <div class="xp-labels">
+            <span>XP: <strong id="p-xp">0</strong></span>
+            <span id="p-xp-next">próximo rank em —</span>
+          </div>
+          <div class="xp-bar-track">
+            <div id="p-xp-bar" class="xp-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- CHECK-IN DIÁRIO -->
+        <div class="checkin-block">
+          <h3>Como você se sente hoje?</h3>
+          <p class="subtitle small">Faça check-in uma vez por dia e ganhe XP.</p>
+          <div class="mood-grid" id="mood-grid">
+            <button type="button" class="mood-btn" data-mood="feliz">😄<span>Feliz</span></button>
+            <button type="button" class="mood-btn" data-mood="calmo">😌<span>Calmo</span></button>
+            <button type="button" class="mood-btn" data-mood="triste">😢<span>Triste</span></button>
+            <button type="button" class="mood-btn" data-mood="ansioso">😰<span>Ansioso</span></button>
+            <button type="button" class="mood-btn" data-mood="determinado">🔥<span>Determinado</span></button>
+            <button type="button" class="mood-btn" data-mood="sombrio">🖤<span>Sombrio</span></button>
+          </div>
+          <p id="checkin-feedback" class="feedback"></p>
+        </div>
+
+        <form id="form-perfil">
+          <label>Apelido</label>
+          <input type="text" id="p-edit-apelido" placeholder="Apelido" maxlength="24" />
+
+          <label>Bio</label>
+          <textarea id="p-edit-bio" rows="3" placeholder="Bio" maxlength="140"></textarea>
+
+          <label>Avatar</label>
+          <div id="p-edit-avatar-grid" class="avatar-grid"></div>
+
+          <button type="submit" class="btn-primary">
+            <span class="btn-label">Atualizar Perfil</span>
+            <span class="btn-spinner hidden"></span>
+          </button>
+        </form>
+        <p id="perfil-feedback" class="feedback"></p>
+      </section>
+
+      <!-- ---------- CHAT ---------- -->
+      <section id="tab-chat" class="tab-content glass">
+        <h2>Chat Global</h2>
+        <p class="subtitle small">Cada mensagem enviada dá XP para você.</p>
+        <div id="chat-messages"></div>
+        <form id="form-chat">
+          <input type="text" id="chat-input" placeholder="Escreva algo para a House..." maxlength="500" autocomplete="off" />
+          <button type="submit" class="btn-primary small">Enviar</button>
+        </form>
+        <p id="chat-feedback" class="feedback"></p>
+      </section>
+
+      <!-- ---------- RANKING ---------- -->
+      <section id="tab-ranking" class="tab-content glass">
+        <h2>Ranking da House</h2>
+        <p class="subtitle small">Os membros com mais XP da House Black Cry.</p>
+        <div id="ranking-list"></div>
+        <p id="ranking-feedback" class="feedback"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
